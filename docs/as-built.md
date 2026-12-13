@@ -161,7 +161,7 @@ them in AWS within seconds (T6.4).
 | Budget | `lab-monthly-cost`, US$5/month, email alerts verified |
 | Root (management) | Passkey MFA, no access keys |
 | IAM users | **0**: the stand-in legacy user was found in the credential report, deactivated and deleted (T6.6) |
-| SCP guardrails | Written (`config/aws/scp-guardrails.json`), **not yet attached** (RB-011) |
+| SCP guardrails | Attached at the organisation root on 2026-12-12 (RB-011): Sydney only except global services, and no stopping, deleting or changing trails in member accounts. Managed in Terraform in Project 12 (`remediation/org-guardrails`), with `OrganizationAccountAccessRole` as the only break-glass exception |
 
 ## 9. Change log
 
@@ -170,3 +170,4 @@ them in AWS within seconds (T6.4).
 | 2026-10-25 | Initial design, scripts and test plan | MSM |
 | 2026-11-20 | Tenant on Entra ID Free; `-FreeTier` group sync; exceptions EX-004 to EX-011; Phase 1 built | MSM |
 | 2026-11-21 | Tenant hardening; least-privilege and lifecycle tests; AWS Organizations, Identity Center federation, permission sets, org CloudTrail; legacy IAM user retired. Version 1.0 | MSM |
+| 2026-12-12 | Guardrail SCP attached (RB-011 closed). Found still open when a Project 12 attack that it should have blocked (stopping CloudTrail) succeeded; re-test denied | MSM |
